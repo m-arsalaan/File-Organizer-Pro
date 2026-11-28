@@ -1,0 +1,2 @@
+# No third-party Python packages required.
+# Tkinter must be available in the Python installation.

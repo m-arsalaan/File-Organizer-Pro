@@ -40,8 +40,6 @@ def move_file(file_path, base_path, dry_run=False, log_callback=None):
     ext = ext.lower()
 
     target_folder = get_target_folder(ext, base_path)
-    os.makedirs(target_folder, exist_ok=True)
-
     target_path = os.path.join(target_folder, os.path.basename(file_path))
 
     if dry_run:
@@ -51,6 +49,7 @@ def move_file(file_path, base_path, dry_run=False, log_callback=None):
         return
 
     try:
+        os.makedirs(target_folder, exist_ok=True)
         if os.path.exists(target_path):
             logging.warning(f"Skipped (exists): {target_path}")
             return

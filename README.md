@@ -1,61 +1,71 @@
 # File Organizer Pro (GUI Edition)
 
-## Overview
-File Organizer Pro is a Python-based GUI application that automatically organizes files into categorized folders based on their file types.
-
-It includes a preview mode, logging system, and real-time progress tracking.
+A Python desktop application that organizes files into category folders using a Tkinter graphical interface.
 
 ## Features
 
-- 📁 Automatic file organization by type
-- 👁️ Preview mode (Dry Run)
-- 📊 Progress tracking bar
-- 📝 Logging system
-- 🖥️ Simple GUI using Tkinter
-- ⚡ Multithreaded execution (no UI freezing)
+- Automatic file categorization by extension
+- Preview and dry-run modes
+- Progress bar and activity log
+- Background worker thread for file organization
+- Existing destination files are skipped rather than overwritten
 
-## Supported Categories
+## Supported categories
 
-- Pictures (.jpg, .png, etc.)
-- Music (.mp3, .wav)
-- Documents (.pdf, .docx, .txt)
-- Videos (.mp4, .mkv)
-- Archives (.zip, .rar)
-- Others (fallback category)
-
-## How It Works
-
-1. Select a folder
-2. Preview file movements (optional)
-3. Start organizing
-4. Files are sorted into folders automatically
+| Category | Extensions |
+|---|---|
+| Pictures | .jpg, .jpeg, .png, .gif |
+| Music | .mp3, .wav |
+| Documents | .pdf, .docx, .txt, .pptx |
+| Videos | .mp4, .mkv |
+| Archives | .zip, .rar |
+| Others | All other extensions |
 
 ## Requirements
 
-- Python 3.x
+- Python 3 with Tkinter support
+- A graphical desktop environment
 
-No external dependencies required (Tkinter is built-in).
-
-## Run the Application
+No third-party Python packages are required. On Debian, Ubuntu or Kali Linux, install Tkinter if it is missing:
 
 ```bash
-python src/organizer.py
+sudo apt install python3-tk
+```
 
+## Getting started
 
-Preview Mode
+```bash
+git clone https://github.com/m-arsalaan/File-Organizer-Pro.git
+cd File-Organizer-Pro
+python3 src/organizer.py
+```
 
-Enable "Dry Run" to see what changes will happen without actually moving files.
+On Windows, use `python src/organizer.py` if `python3` is unavailable.
 
-Logging
+## Usage
 
-A log file is generated automatically for each session.
+1. Browse to the folder you want to organize.
+2. Select **Preview Organization** to review proposed destinations.
+3. Enable **Dry Run** to simulate organization without moving files or creating category folders.
+4. Disable Dry Run and select **Start Organizing** to move files.
 
-Use Cases
-Cleaning Downloads folder
-Organizing project files
-Managing media collections
+Only files directly inside the selected folder are processed; subfolders are not recursively scanned. Existing destination files are not overwritten. Back up important files before organizing.
 
+## Logging
 
-Author
+The application creates a timestamped `organizer_*.log` file in its working directory. Activity and progress are also displayed in the GUI.
+
+## Project structure
+
+```text
+File-Organizer-Pro/
+├── src/
+│   └── organizer.py
+├── .gitignore
+├── requirements.txt
+└── README.md
+```
+
+## Author
 
 Muhammad Arslan
